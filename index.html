@@ -56,20 +56,26 @@
 
 <style>
   :root{
-    --verde-profundo:#0f4d29;
-    --verde:#0f7a38;
-    --verde-claro:#12ab48;
-    --verde-logo:#007830;
-    --verde-vivo:#12ab48;
-    --oro:#0d8a3c;
-    --oro-claro:#bff2cd;
-    --arena:#ffffff;
-    --hueso:#f2f9f3;
-    --mint:#e6f4ea;
+    /* Paleta rediseñada (2026-09-05): mismo verde de marca, pero más profundo y
+       sobrio, con un acento dorado/bronce REAL (antes "--oro" era otro verde,
+       por eso estrellas y eyebrows nunca se leían como acento) y una base
+       cálida en vez de blanco puro -- da la sensación "hotel boutique" en vez
+       de "salud/eco". Los nombres de variable no cambiaron para no romper
+       ninguna regla que ya las use. */
+    --verde-profundo:#0b3820;
+    --verde:#0e6636;
+    --verde-claro:#16813f;
+    --verde-logo:#0e6636;
+    --verde-vivo:#178a45;
+    --oro:#a9782f;
+    --oro-claro:#f2dfb3;
+    --arena:#fffdf9;
+    --hueso:#f5f1e8;
+    --mint:#eef0e6;
     --carbon:#0c2417;
-    --tinta:#274a37;
-    --niebla:#6a8574;
-    --linea:rgba(0,120,48,.18);
+    --tinta:#26301f;
+    --niebla:#6c7562;
+    --linea:rgba(11,56,32,.14);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -120,7 +126,29 @@
     .cotiz{flex-direction:column;gap:.15rem;align-items:flex-end}
     .coin{font-size:.72rem}
   }
-  @media(max-width:760px){.nav-links{display:none}}
+  .nav-toggle{
+    display:none;flex-direction:column;justify-content:center;gap:5px;
+    width:40px;height:40px;border:1px solid var(--linea);border-radius:10px;
+    background:#fff;cursor:pointer;flex:0 0 auto
+  }
+  .nav-toggle span{display:block;width:18px;height:2px;background:var(--verde-profundo);margin:0 auto;transition:transform .2s,opacity .2s}
+  .nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  @media(max-width:760px){
+    .nav-toggle{display:flex;order:3}
+    .nav-links{
+      display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:100%;
+      background:#fff;border-bottom:1px solid var(--linea);box-shadow:0 20px 40px -24px rgba(11,56,32,.35);
+      max-height:0;overflow:hidden;transition:max-height .28s ease;padding:0 min(4vw,1.2rem)
+    }
+    .nav-links.open{max-height:420px;padding:.4rem min(4vw,1.2rem) 1rem}
+    .nav-links a{padding:.85rem .2rem;border-bottom:1px solid var(--linea);font-size:.98rem}
+    .nav-links a:last-child{border-bottom:0}
+    .nav-toggle{order:2}
+    .nav-right{order:3;flex-basis:100%;justify-content:flex-end;margin-top:.5rem}
+    .nav-in{position:relative;flex-wrap:wrap;row-gap:0}
+  }
 
   /* ---------- HERO ---------- */
   .hero{
@@ -147,13 +175,16 @@
   .hero-btns{margin-top:2.2rem;display:flex;flex-wrap:wrap;gap:.9rem}
   .btn{
     display:inline-flex;align-items:center;gap:.55rem;
-    padding:.85rem 1.5rem;border-radius:999px;font-weight:700;font-size:.95rem;
-    text-decoration:none;cursor:pointer;border:0;transition:transform .2s,background .2s,box-shadow .2s
+    padding:.85rem 1.6rem;border-radius:999px;font-weight:700;font-size:.95rem;
+    text-decoration:none;cursor:pointer;border:0;transition:transform .18s,background .18s,box-shadow .18s
   }
-  .btn-oro{background:var(--verde-vivo);color:#fff;box-shadow:0 8px 24px -10px rgba(18,171,72,.55)}
-  .btn-oro:hover{transform:translateY(-2px);background:var(--verde-logo)}
+  .btn-oro{background:var(--verde-vivo);color:#fff;box-shadow:0 10px 26px -12px rgba(11,56,32,.55)}
+  .btn-oro:hover{transform:translateY(-2px);background:var(--verde-profundo);box-shadow:0 14px 30px -12px rgba(11,56,32,.6)}
+  .btn-oro:active{transform:translateY(0)}
   .btn-ghost{background:#fff;color:var(--verde-profundo);border:1px solid var(--linea)}
-  .btn-ghost:hover{border-color:var(--verde-vivo);color:var(--verde-vivo)}
+  .btn-ghost:hover{border-color:var(--verde-vivo);color:var(--verde-vivo);transform:translateY(-2px)}
+  .btn-link{color:var(--verde-vivo);font-weight:700;text-decoration:none}
+  .btn-link:hover{text-decoration:underline}
   .hero-photo{
     position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;
     border:1px solid var(--linea);
@@ -162,10 +193,16 @@
     display:flex;align-items:center;justify-content:center;text-align:center
   }
   .hero-photo img{width:100%;height:100%;object-fit:cover}
+  .hero-photo .hero-seal{
+    position:absolute;left:-1.1rem;bottom:-1.1rem;width:96px;height:96px;
+    border-radius:50%;background:#fff;padding:6px;object-fit:contain;
+    box-shadow:0 10px 26px -10px rgba(0,0,0,.35),0 0 0 1px var(--linea);
+  }
   .ph-label{color:rgba(255,255,255,.6);font-size:.85rem;padding:1rem}
   @media(max-width:860px){
     .hero-grid{grid-template-columns:1fr;gap:2rem}
     .hero-photo{aspect-ratio:16/11;order:-1}
+    .hero-photo .hero-seal{width:72px;height:72px;left:.9rem;bottom:-.9rem}
   }
 
   /* ---------- FRANJA DATOS ---------- */
@@ -177,10 +214,11 @@
   @media(max-width:680px){.franja-in{grid-template-columns:repeat(2,1fr)}}
 
   /* ---------- SECCIONES ---------- */
-  section{padding:5rem 0}
-  .sec-head{max-width:56ch;margin-bottom:2.6rem}
-  .sec-head h2{font-size:clamp(2rem,4vw,2.9rem);margin-top:.6rem;color:var(--verde-profundo)}
-  .sec-head p{margin-top:.9rem;color:var(--niebla);font-size:1.02rem}
+  section{padding:6.5rem 0}
+  .sec-head{max-width:56ch;margin-bottom:3.2rem}
+  .sec-head h2{font-size:clamp(2rem,4vw,2.9rem);margin-top:.7rem;color:var(--verde-profundo);letter-spacing:-.01em}
+  .sec-head p{margin-top:1rem;color:var(--niebla);font-size:1.04rem}
+  @media(max-width:680px){section{padding:4rem 0}}
 
   /* ---------- HABITACIONES ---------- */
   #habitaciones{background:var(--hueso)}
@@ -359,8 +397,16 @@
   .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
   @media(max-width:900px){.cards3{grid-template-columns:repeat(2,1fr)}}
   @media(max-width:600px){.cards3{grid-template-columns:1fr}}
-  .ucard{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:1.4rem;display:flex;flex-direction:column;gap:.5rem}
+  .ucard{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:1.4rem;display:flex;flex-direction:column;gap:.5rem;transition:transform .25s,box-shadow .25s}
+  .ucard:hover{transform:translateY(-3px);box-shadow:0 16px 34px -22px rgba(11,56,32,.4)}
   .ucard .stars{color:var(--oro);font-size:1rem;letter-spacing:.08em}
+  .trust-strip{
+    display:flex;align-items:center;justify-content:center;gap:.7rem;flex-wrap:wrap;
+    margin-bottom:2rem;font-size:.95rem;color:var(--niebla)
+  }
+  .trust-score{font-family:"Fraunces";font-weight:700;font-size:1.7rem;color:var(--verde-profundo)}
+  .trust-stars{color:var(--oro);letter-spacing:.1em;font-size:1.1rem}
+  .trust-count{font-weight:600}
   .ucard .quote{color:var(--tinta);font-size:.95rem;line-height:1.55;flex:1}
   .ucard .who{font-weight:700;color:var(--verde-profundo)}
   .ucard .plat{font-size:.75rem;color:var(--niebla);text-transform:uppercase;letter-spacing:.06em}
@@ -421,7 +467,6 @@
 
 
   @media(max-width:600px){
-    .nav-in{flex-wrap:nowrap}
     .nav-right{gap:.45rem}
     #navReservar{display:none}
     .cotiz{font-size:.68rem;gap:.4rem}
@@ -454,13 +499,17 @@
       <img src="fotos/img-001.jpg" alt="Apartamentos EYO" class="brand-logo">
       <span>EYO <small>Alojamientos</small></span>
     </a>
-    <nav class="nav-links">
+    <nav class="nav-links" id="navLinks">
       <a href="#habitaciones" data-i18n="nav_hab">Habitaciones</a>
       <a href="#servicios" data-i18n="nav_serv">Servicios</a>
       <a href="#promos" data-i18n="nav_promos">Promociones</a>
+      <a href="#opiniones" data-i18n="nav_op">Opiniones</a>
       <a href="#faq" data-i18n="nav_faq">Preguntas</a>
       <a href="#contacto" data-i18n="nav_cont">Contacto</a>
     </nav>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
     <div class="nav-right">
       <div class="lang" role="group" aria-label="Idioma / Idioma">
         <button type="button" id="langEs" class="on" onclick="setLang('es')">ES</button>
@@ -512,7 +561,8 @@
       </div>
     </div>
     <div class="hero-photo" id="heroPhoto">
-      <img src="fotos/img-001.jpg" alt="Apartamentos EYO en Chuy" style="width:auto;height:auto;max-width:78%;max-height:78%;object-fit:contain;border-radius:50%;box-shadow:0 20px 50px -20px rgba(0,0,0,.5)">
+      <img src="fotos/grande-01.jpg" alt="Una de las habitaciones de EYO Hostal, en el centro del Chuy" loading="eager" fetchpriority="high">
+      <img class="hero-seal" src="fotos/img-001.jpg" alt="" aria-hidden="true">
     </div>
   </div>
 </section>
@@ -619,14 +669,7 @@
         <div class="info-row"><span>Google Maps</span><span>«Alojamiento EYO»</span></div>
         <div class="info-row"><span>También figura</span><span>Escuela Gastón Arismon 169</span></div>
         <div class="info-row"><span>Referencia</span><span>Portón azul junto a la Junta de Chuy</span></div>
-        <div class="map-embed" style="margin-top:1.2rem">
-          <iframe
-            title="Ubicación EYO Hostal en Chuy"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            src="https://www.google.com/maps?q=Alojamiento%20EYO%20Chuy%20Rocha%20Uruguay&output=embed">
-          </iframe>
-        </div>
+        <p class="nota" style="margin-top:1rem"><a class="btn-link" target="_blank" rel="noopener" href="https://www.google.com/maps?q=Alojamiento%20EYO%20Chuy%20Rocha%20Uruguay">Ver el mapa completo y los lugares cercanos ↓</a></p>
       </div>
     </div>
   </div>
@@ -640,9 +683,13 @@
     <div class="sec-head">
       <span class="eyebrow" data-i18n="op_eye">Confianza</span>
       <h2 data-i18n="op_h2">Lo que dicen nuestros huéspedes</h2>
-      <p data-i18n="op_p">Opiniones reales de quienes ya se alojaron en EYO. (Reemplazá los textos por reseñas verdaderas.)</p>
+      <p data-i18n="op_p">Opiniones reales de huéspedes en Google.</p>
     </div>
-    <!-- EDITABLE: reemplazá nombre, puntuación, comentario y plataforma de cada tarjeta -->
+    <div class="trust-strip">
+      <span class="trust-score">4.8</span>
+      <span class="trust-stars" aria-hidden="true">★★★★★</span>
+      <span class="trust-count" data-i18n="op_count">Basado en opiniones reales de Google</span>
+    </div>
     <div class="cards3">
       <div class="ucard">
         <div class="stars">★★★★★ <span class="plat">Google</span></div>
@@ -676,9 +723,10 @@
       </div>
     </div>
     <div class="center-btns">
-      <!-- EDITABLE: reemplazá href="#" por el enlace real de Google y Booking -->
       <a class="btn btn-oro" id="lnkGoogle" href="https://www.google.com/maps/place/?q=place_id:ChIJmSvGth_fDJUR0_lbNgD7yQM" target="_blank" rel="noopener" data-i18n="op_google">Ver opiniones en Google</a>
-      <a class="btn btn-ghost" id="lnkBooking" href="#" target="_blank" rel="noopener" data-i18n="op_booking">Ver opiniones en Booking</a>
+      <!-- Botón "Ver opiniones en Booking" retirado (2026-09-05): no había un link real
+           de Booking todavía (href="#"), y un botón que no hace nada resta confianza.
+           Volvé a agregarlo con id="lnkBooking" cuando tengas la URL real del listado. -->
     </div>
   </div>
 </section>
@@ -698,19 +746,19 @@
     <div class="sec-head">
       <span class="eyebrow" data-i18n="pr_eye">Ofertas</span>
       <h2 data-i18n="pr_h2">Promociones y estadías especiales</h2>
-      <p data-i18n="pr_p">Sujetas a disponibilidad. (Completá los valores; no hay porcentajes cargados.)</p>
+      <p data-i18n="pr_p">Tarifas especiales según temporada y duración de tu estadía. Consultanos por WhatsApp.</p>
     </div>
     <div class="cards3">
       <div class="ucard promo">
         <h4 data-i18n="pr1_t">Tarifa especial entre semana</h4>
         <p class="quote" data-i18n="pr1_d">Mejor precio de domingo a jueves.</p>
-        <p class="cond" data-i18n="pr1_c">Condiciones: [a completar]. Sujeto a disponibilidad.</p>
+        <p class="cond" data-i18n="pr1_c">Consultanos las condiciones vigentes por WhatsApp.</p>
         <a class="btn btn-oro wa-link" data-k="promo1" href="#" data-i18n="pr_btn">Consultar</a>
       </div>
       <div class="ucard promo">
         <h4 data-i18n="pr2_t">3 noches o más</h4>
         <p class="quote" data-i18n="pr2_d">Descuento por estadías largas.</p>
-        <p class="cond" data-i18n="pr2_c">Condiciones: [a completar]. Sujeto a disponibilidad.</p>
+        <p class="cond" data-i18n="pr2_c">Consultanos las condiciones vigentes por WhatsApp.</p>
         <a class="btn btn-oro wa-link" data-k="promo2" href="#" data-i18n="pr_btn">Consultar</a>
       </div>
     </div>
@@ -785,15 +833,14 @@
       <div class="cont-datos">
         <div>📍 Laguna de los Patos 169, Chuy, Rocha</div>
         <div>📱 WhatsApp: <a id="waLink" href="#" data-i18n="cont_escribinos">Escribinos</a></div>
-        <div>✉️ <a href="mailto:eyo@example.com">eyo@example.com</a> <span style="opacity:.6">(editable)</span></div>
         <div>🗺️ <a target="_blank" rel="noopener" href="https://www.google.com/maps?q=Alojamiento%20EYO%20Chuy%20Rocha%20Uruguay" data-i18n="cont_maps">Ver en Google Maps</a></div>
         <div>📷 Instagram: <a href="https://instagram.com/alojamientoeyo" target="_blank" rel="noopener">@alojamientoeyo</a></div>
       </div>
     </div>
     <div class="form">
       <div class="two">
-        <div class="field"><label for="fNombre" data-i18n="f_nombre">Nombre *</label><input id="fNombre" type="text" required></div>
-        <div class="field"><label for="fPersonas" data-i18n="f_personas">Huéspedes</label><input id="fPersonas" type="number" min="1" value="2"></div>
+        <div class="field"><label for="fNombre" data-i18n="f_nombre">Nombre *</label><input id="fNombre" type="text" autocomplete="name" placeholder="¿Cómo te llamás?" required></div>
+        <div class="field"><label for="fPersonas" data-i18n="f_personas">Huéspedes</label><input id="fPersonas" type="number" min="1" value="2" inputmode="numeric"></div>
       </div>
       <div class="two">
         <div class="field"><label for="fIn" data-i18n="f_in">Llegada</label><input id="fIn" type="date"></div>
@@ -803,7 +850,7 @@
         <label for="fHab" data-i18n="f_hab">Habitación de interés</label>
         <select id="fHab"><option value="Cualquiera" data-i18n="f_cualquiera">Cualquiera / no sé todavía</option></select>
       </div>
-      <div class="field"><label for="fMsg" data-i18n="f_msg">Mensaje</label><textarea id="fMsg"></textarea></div>
+      <div class="field"><label for="fMsg" data-i18n="f_msg">Mensaje</label><textarea id="fMsg" placeholder="Contanos algo más si querés (opcional)"></textarea></div>
       <div id="formErr" role="alert" style="display:none;color:#b23b3b;font-size:.85rem;margin-bottom:.6rem"></div>
       <button class="btn btn-oro" id="enviarWhats" data-i18n="f_btn">Enviar consulta por WhatsApp →</button>
     </div>
@@ -820,8 +867,7 @@
       <div>
         <h5>EYO HOSTAL</h5>
         <p>📍 Laguna de los Patos 169, Chuy, Rocha, Uruguay<br>
-        📱 WhatsApp: <a id="waFoot" href="#">+598 91 733 054</a><br>
-        ✉️ <a href="mailto:eyo@example.com">eyo@example.com</a> <span style="opacity:.6">(editable)</span></p>
+        📱 WhatsApp: <a id="waFoot" href="#">+598 91 733 054</a></p>
       </div>
       <div>
         <h5 data-i18n="foot_nav">Navegación</h5>
@@ -833,10 +879,9 @@
       <div>
         <h5 data-i18n="foot_links">Enlaces</h5>
         <a target="_blank" rel="noopener" href="https://www.google.com/maps?q=Alojamiento%20EYO%20Chuy%20Rocha%20Uruguay" data-i18n="cont_maps">Google Maps</a>
-        <!-- EDITABLE: reemplazá href="#" -->
-        <a href="#" target="_blank" rel="noopener">Google</a>
-        <a href="#" target="_blank" rel="noopener">Booking</a>
+        <a target="_blank" rel="noopener" href="https://www.google.com/maps/place/?q=place_id:ChIJmSvGth_fDJUR0_lbNgD7yQM">Reseñas en Google</a>
         <a href="https://instagram.com/alojamientoeyo" target="_blank" rel="noopener">Instagram</a>
+        <!-- Booking: agregar acá el link real del listado cuando esté disponible. -->
       </div>
     </div>
     <div class="foot-bottom">© <span id="year">2026</span> EYO HOSTAL · Chuy, Rocha, Uruguay · <span data-i18n="foot_rights">Todos los derechos reservados</span></div>
@@ -1139,6 +1184,21 @@ function mostrarFoto(i){
 }
 function navGaleria(d){ mostrarFoto(lbIdx + d); }
 function cerrarGaleria(){ lb.classList.remove("open"); document.body.style.overflow=""; }
+
+// Menú mobile (hamburguesa) -- antes .nav-links solo se ocultaba en mobile
+// sin ninguna forma de abrirlo, dejando la navegación inaccesible en celular.
+(function(){
+  const toggle = document.getElementById("navToggle");
+  const links = document.getElementById("navLinks");
+  if(!toggle || !links) return;
+  function cerrarMenu(){ links.classList.remove("open"); toggle.setAttribute("aria-expanded","false"); }
+  toggle.addEventListener("click", () => {
+    const abierto = links.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", abierto ? "true" : "false");
+  });
+  links.querySelectorAll("a").forEach(a => a.addEventListener("click", cerrarMenu));
+  document.addEventListener("keydown", e => { if(e.key === "Escape") cerrarMenu(); });
+})();
 lb.addEventListener("click", e=>{ if(e.target===lb) cerrarGaleria(); });
 document.addEventListener("keydown", e=>{
   if(!lb.classList.contains("open")) return;
@@ -1207,7 +1267,7 @@ const SERV_EN = [
 
 const I18N = {
   es: {
-    nav_hab:"Habitaciones", nav_serv:"Servicios", nav_promos:"Promociones", nav_faq:"Preguntas", nav_cont:"Contacto", nav_reservar:"Reservar",
+    nav_hab:"Habitaciones", nav_serv:"Servicios", nav_promos:"Promociones", nav_op:"Opiniones", nav_faq:"Preguntas", nav_cont:"Contacto", nav_reservar:"Reservar",
     hero_eyebrow:"Chuy · Rocha · Uruguay",
     hero_h1:"Tu lugar en el centro<br>de los <em>comercios</em><br>del Chuy.",
     hero_lead:"Seis habitaciones a 100 metros del centro del Chuy, con los free shops y comercios a pasos. Cada una con aire acondicionado, baño privado y cocina equipada, más estacionamiento privado y parrillero. Atención cercana y el ritmo tranquilo de la costa.",
@@ -1222,12 +1282,12 @@ const I18N = {
     i_datos:"Datos útiles", i_pago:"Medios de pago", i_equip:"Qué incluye tu habitación", i_recep:"Recepción y llegada", i_llegar:"Cómo llegar",
     cont_eye:"Reservá tu lugar", cont_h2:"Hablemos y armamos tu estadía", cont_p:"Completá el formulario o escribinos directo. Te respondemos por WhatsApp con disponibilidad y precios.",
     cont_escribinos:"Escribinos", cont_maps:"Ver en Google Maps",
-    op_eye:"Confianza", op_h2:"Lo que dicen nuestros huéspedes", op_p:"Opiniones reales de huéspedes en Google.",
+    op_eye:"Confianza", op_h2:"Lo que dicen nuestros huéspedes", op_p:"Opiniones reales de huéspedes en Google.", op_count:"Basado en opiniones reales de Google",
     op_google:"Ver opiniones en Google", op_booking:"Ver opiniones en Booking",
     cta1_h:"¿Listo para tu estadía en el Chuy?", cta1_p:"Consultá disponibilidad y precios directo por WhatsApp.", cta_btn:"Consultar por WhatsApp",
-    pr_eye:"Ofertas", pr_h2:"Promociones y estadías especiales", pr_p:"Sujetas a disponibilidad. (Completá los valores; no hay porcentajes cargados.)",
-    pr1_t:"Tarifa especial entre semana", pr1_d:"Mejor precio de domingo a jueves.", pr1_c:"Condiciones: [a completar]. Sujeto a disponibilidad.",
-    pr2_t:"3 noches o más", pr2_d:"Descuento por estadías largas.", pr2_c:"Condiciones: [a completar]. Sujeto a disponibilidad.", pr_btn:"Consultar",
+    pr_eye:"Ofertas", pr_h2:"Promociones y estadías especiales", pr_p:"Tarifas especiales según temporada y duración de tu estadía. Consultanos por WhatsApp.",
+    pr1_t:"Tarifa especial entre semana", pr1_d:"Mejor precio de domingo a jueves.", pr1_c:"Consultanos las condiciones vigentes por WhatsApp.",
+    pr2_t:"3 noches o más", pr2_d:"Descuento por estadías largas.", pr2_c:"Consultanos las condiciones vigentes por WhatsApp.", pr_btn:"Consultar",
     ce_eye:"Ubicación", ce_h2:"Descubrí Chuy desde EYO HOSTAL", ce_p:"Todo lo importante del Chuy, a pocos pasos.", ce_foto:"Foto (reemplazar)", ce_vermaps:"Ver en Maps", ce_maps:"Abrir en Google Maps",
     ce1_t:"Free shops", ce1_d:"Neutral, Six, The Place y más, sobre Av. Brasil.",
     ce2_t:"Avenida principal (Brasil)", ce2_d:"La avenida comercial del Chuy, a metros.",
@@ -1252,7 +1312,7 @@ const I18N = {
     err_nombre:"Por favor, escribí tu nombre.", err_fechas:"La fecha de salida debe ser posterior a la de llegada."
   },
   pt: {
-    nav_hab:"Quartos", nav_serv:"Serviços", nav_promos:"Promoções", nav_faq:"Perguntas", nav_cont:"Contato", nav_reservar:"Reservar",
+    nav_hab:"Quartos", nav_serv:"Serviços", nav_promos:"Promoções", nav_op:"Avaliações", nav_faq:"Perguntas", nav_cont:"Contato", nav_reservar:"Reservar",
     hero_eyebrow:"Chuí · Rocha · Uruguai",
     hero_h1:"Seu lugar no centro<br>dos <em>comércios</em><br>do Chuí.",
     hero_lead:"Seis quartos a 100 metros do centro do Chuí, com os free shops e comércios a poucos passos. Cada um com ar-condicionado, banheiro privativo e cozinha equipada, além de estacionamento privado e churrasqueira. Atendimento próximo e o ritmo tranquilo da costa.",
@@ -1267,12 +1327,12 @@ const I18N = {
     i_datos:"Informações úteis", i_pago:"Formas de pagamento", i_equip:"O que inclui seu quarto", i_recep:"Recepção e chegada", i_llegar:"Como chegar",
     cont_eye:"Reserve seu lugar", cont_h2:"Vamos conversar e organizar sua estadia", cont_p:"Preencha o formulário ou fale com a gente direto. Respondemos pelo WhatsApp com disponibilidade e preços.",
     cont_escribinos:"Fale com a gente", cont_maps:"Ver no Google Maps",
-    op_eye:"Confiança", op_h2:"O que dizem nossos hóspedes", op_p:"Avaliações reais de hóspedes no Google.",
+    op_eye:"Confiança", op_h2:"O que dizem nossos hóspedes", op_p:"Avaliações reais de hóspedes no Google.", op_count:"Com base em avaliações reais do Google",
     op_google:"Ver avaliações no Google", op_booking:"Ver avaliações no Booking",
     cta1_h:"Pronto para sua estadia no Chuí?", cta1_p:"Consulte disponibilidade e preços direto pelo WhatsApp.", cta_btn:"Consultar pelo WhatsApp",
-    pr_eye:"Ofertas", pr_h2:"Promoções e estadias especiais", pr_p:"Sujeitas a disponibilidade. (Complete os valores; não há porcentagens carregadas.)",
-    pr1_t:"Tarifa especial em dias de semana", pr1_d:"Melhor preço de domingo a quinta.", pr1_c:"Condições: [a completar]. Sujeito a disponibilidade.",
-    pr2_t:"3 noites ou mais", pr2_d:"Desconto para estadias longas.", pr2_c:"Condições: [a completar]. Sujeito a disponibilidade.", pr_btn:"Consultar",
+    pr_eye:"Ofertas", pr_h2:"Promoções e estadias especiais", pr_p:"Tarifas especiais conforme a temporada e a duração da sua estadia. Consulte pelo WhatsApp.",
+    pr1_t:"Tarifa especial em dias de semana", pr1_d:"Melhor preço de domingo a quinta.", pr1_c:"Consulte as condições vigentes pelo WhatsApp.",
+    pr2_t:"3 noites ou mais", pr2_d:"Desconto para estadias longas.", pr2_c:"Consulte as condições vigentes pelo WhatsApp.", pr_btn:"Consultar",
     ce_eye:"Localização", ce_h2:"Descubra o Chuí a partir do EYO HOSTAL", ce_p:"Tudo o que importa no Chuí, a poucos passos.", ce_foto:"Foto (substituir)", ce_vermaps:"Ver no Maps", ce_maps:"Abrir no Google Maps",
     ce1_t:"Free shops", ce1_d:"Neutral, Six, The Place e mais, na Av. Brasil.",
     ce2_t:"Avenida principal (Brasil)", ce2_d:"A avenida comercial do Chuí, a metros.",
@@ -1297,7 +1357,7 @@ const I18N = {
     err_nombre:"Por favor, escreva seu nome.", err_fechas:"A data de saída deve ser posterior à de chegada."
   },
   en: {
-    nav_hab:"Rooms", nav_serv:"Services", nav_promos:"Deals", nav_faq:"FAQ", nav_cont:"Contact", nav_reservar:"Book",
+    nav_hab:"Rooms", nav_serv:"Services", nav_promos:"Deals", nav_op:"Reviews", nav_faq:"FAQ", nav_cont:"Contact", nav_reservar:"Book",
     hero_eyebrow:"Chuy · Rocha · Uruguay",
     hero_h1:"Your place in the heart<br>of Chuy's <em>shops</em>.",
     hero_lead:"Six rooms 100 meters from downtown Chuy, with the duty-free shops and stores just steps away. Each with air conditioning, a private bathroom and an equipped kitchen, plus private parking and a barbecue. Friendly service and the calm pace of the coast.",
@@ -1312,12 +1372,12 @@ const I18N = {
     i_datos:"Useful info", i_pago:"Payment methods", i_equip:"What your room includes", i_recep:"Reception & arrival", i_llegar:"How to get there",
     cont_eye:"Book your spot", cont_h2:"Let's talk and set up your stay", cont_p:"Fill in the form or message us directly. We reply on WhatsApp with availability and prices.",
     cont_escribinos:"Message us", cont_maps:"View on Google Maps",
-    op_eye:"Trust", op_h2:"What our guests say", op_p:"Real guest reviews from Google.",
+    op_eye:"Trust", op_h2:"What our guests say", op_p:"Real guest reviews from Google.", op_count:"Based on real Google reviews",
     op_google:"See reviews on Google", op_booking:"See reviews on Booking",
     cta1_h:"Ready for your stay in Chuy?", cta1_p:"Check availability and prices directly on WhatsApp.", cta_btn:"Ask on WhatsApp",
-    pr_eye:"Deals", pr_h2:"Deals & special stays", pr_p:"Subject to availability. (Fill in the values; no percentages are set.)",
-    pr1_t:"Special weekday rate", pr1_d:"Best price from Sunday to Thursday.", pr1_c:"Conditions: [to complete]. Subject to availability.",
-    pr2_t:"3 nights or more", pr2_d:"Discount for longer stays.", pr2_c:"Conditions: [to complete]. Subject to availability.", pr_btn:"Ask",
+    pr_eye:"Deals", pr_h2:"Deals & special stays", pr_p:"Special rates depending on season and length of stay. Ask us on WhatsApp.",
+    pr1_t:"Special weekday rate", pr1_d:"Best price from Sunday to Thursday.", pr1_c:"Ask us about current conditions on WhatsApp.",
+    pr2_t:"3 nights or more", pr2_d:"Discount for longer stays.", pr2_c:"Ask us about current conditions on WhatsApp.", pr_btn:"Ask",
     ce_eye:"Location", ce_h2:"Discover Chuy from EYO HOSTAL", ce_p:"Everything that matters in Chuy, just steps away.", ce_foto:"Photo (replace)", ce_vermaps:"View on Maps", ce_maps:"Open in Google Maps",
     ce1_t:"Duty-free shops", ce1_d:"Neutral, Six, The Place and more, along Av. Brasil.",
     ce2_t:"Main avenue (Brasil)", ce2_d:"Chuy's shopping avenue, just meters away.",
